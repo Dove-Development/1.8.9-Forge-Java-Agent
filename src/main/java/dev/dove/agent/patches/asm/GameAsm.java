@@ -11,6 +11,7 @@ public final class GameAsm {
     public static final String PACKAGE = String.join("/", "org", "objectweb", "asm");
     public static final String TYPE = PACKAGE + "/Type";
     public static final String CLASS_READER = PACKAGE + "/ClassReader";
+    public static final String CLASS_WRITER = PACKAGE + "/ClassWriter";
     /** Mixin 0.7 bundles its own ASM 5.2, relocated here. */
     public static final String MIXIN_CLASS_READER = "org/spongepowered/asm/lib/ClassReader";
 

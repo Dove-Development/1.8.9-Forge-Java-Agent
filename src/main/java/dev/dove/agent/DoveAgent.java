@@ -4,6 +4,7 @@ import dev.dove.agent.hooks.HybridCpu;
 import dev.dove.agent.hooks.QuietLogs;
 import dev.dove.agent.module.ModuleOpener;
 import dev.dove.agent.patches.asm.AsmClassReaderPatch;
+import dev.dove.agent.patches.asm.AsmInterfaceHandlePatch;
 import dev.dove.agent.patches.asm.AsmTypePatch;
 import dev.dove.agent.patches.compat.FinalFieldPatch;
 import dev.dove.agent.patches.compat.JavaVersionCheckPatch;
@@ -80,6 +81,7 @@ public final class DoveAgent {
         // ASM on the game class path (ASM 5 from Forge, or ASM 6+ if a launcher swapped it in)
         registry.register(new AsmClassReaderPatch());
         registry.register(new AsmTypePatch());
+        registry.register(new AsmInterfaceHandlePatch());
         // Forge
         registry.register(new ClassPatchManagerPatch());
         registry.register(new EnumHelperPatch());

@@ -78,6 +78,7 @@ the launcher's `dove-asm.jar`).
 | `FinalFieldPatch` | any mod | The `Field.modifiers` trick for writing static finals |
 | `AsmClassReaderPatch` | ASM 5, Mixin's ASM | Refuses class files newer than Java 8 |
 | `AsmTypePatch` | ASM 6+ (if swapped in) | Stricter descriptor parsing breaks Forge's EventSubscriptionTransformer, so mod event handlers don't register |
+| `AsmInterfaceHandlePatch` | ASM 5.0 | Writes lambdas of interfaces with the wrong kind of reference, which Java 9+ rejects (stopped Replay Mod loading) |
 | `javax.annotation.*` | Mixin 0.7 | JSR-250 annotations removed in Java 11; Mixin checks transformers for `@Resource` |
 
 ## Faster startup

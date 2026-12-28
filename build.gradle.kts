@@ -15,6 +15,9 @@ repositories {
     mavenCentral()
 }
 
+// Forge 1.8.9's own ASM, for the tests of the patches made to it. Kept off the test class path.
+val asm5: Configuration by configurations.creating { isTransitive = false }
+
 dependencies {
     // ASM is shaded and relocated into the agent jar so it never collides with
     // the ASM that LaunchWrapper/Forge/mods put on the classpath.
@@ -23,6 +26,8 @@ dependencies {
 
     // Pack200 was removed in Java 14; Forge needs it to unpack its binary patches.
     implementation("org.apache.commons:commons-compress:1.28.0")
+
+    asm5("org.ow2.asm:asm-all:5.0.3")
 
     testImplementation(platform("org.junit:junit-bom:5.13.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -74,6 +79,8 @@ tasks.assemble {
 
 tasks.test {
     useJUnitPlatform()
+    inputs.files(asm5)
+    doFirst { systemProperty("asm5.jar", asm5.singleFile.path) }
     jvmArgs(
         // As the launcher starts the game: HybridCpu calls into kernel32.
         "--enable-native-access=ALL-UNNAMED",
